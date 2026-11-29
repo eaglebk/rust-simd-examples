@@ -1,0 +1,12 @@
+[package]
+name = "rust-simd-examples"
+version = "0.1.0"
+edition = "2021"
+description = "Practical SIMD examples in Rust: auto-vectorization, std::arch (SSE/NEON), wide, pulp, and std::simd"
+
+[features]
+nightly_simd = []
+
+[dependencies]
+wide = "0.7"
+pulp = "0.21"
