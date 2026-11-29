@@ -15,7 +15,8 @@
 | `examples/03_wide_crate.rs` | Переносимый SIMD на stable Rust с крейтом [`wide`](https://crates.io/crates/wide) без `unsafe` | `cargo run --release --example 03_wide_crate` |
 | `examples/04_pulp_crate.rs` | Рантайм-диспетчеризация CPU (AVX2 / SSE2 / NEON) через [`pulp`](https://github.com/sarah-quinones/pulp) | `cargo run --release --example 04_pulp_crate` |
 | `examples/05_portable_simd_nightly.rs` | Экспериментальный `std::simd::Simd<f32, 4>` (требует `nightly`) | `cargo +nightly run --release --example 05_portable_simd_nightly --features nightly_simd` |
-| `examples/06_benchmark.rs` | Замер времени на 10 000 000 `f32`: скаляр vs `std::arch` vs `wide` vs `pulp` | `cargo run --release --example 06_benchmark` |
+| `examples/06_benchmark.rs` | Быстрый замер времени на 10 000 003 `f32` через `std::time::Instant` | `cargo run --release --example 06_benchmark` |
+| `benches/simd_bench.rs` | Статистический бенчмарк на [`criterion`](https://crates.io/crates/criterion) с пропускной способностью (elem/s) | `cargo bench` |
 
 ---
 

@@ -10,3 +10,10 @@ nightly_simd = []
 [dependencies]
 wide = "0.7"
 pulp = "0.21"
+
+[dev-dependencies]
+criterion = "0.5"
+
+[[bench]]
+name = "simd_bench"
+harness = false
