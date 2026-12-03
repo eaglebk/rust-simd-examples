@@ -1,10 +1,10 @@
-//! Пример 4: Рантайм-диспетчеризация SIMD через крейт `pulp`.
+//! Example 4: Runtime SIMD dispatch using the `pulp` crate.
 //!
-//! `pulp` сам определяет возможности процессора в рантайме (AVX-512, AVX2, SSE2, NEON)
-//! и безопасно (без ручного `unsafe`) запускает оптимальную векторную реализацию,
-//! а также сам делит срез на векторный `head` и скалярный `tail`.
+//! `pulp` detects CPU features at runtime (AVX-512, AVX2, SSE2, NEON)
+//! and safely runs the optimal vector implementation without manual `unsafe`,
+//! splitting slices into a vectorized `head` and a scalar `tail`.
 //!
-//! Запуск:
+//! Run:
 //!   cargo run --release --example 04_pulp_crate
 
 use pulp::{Arch, Simd, WithSimd};

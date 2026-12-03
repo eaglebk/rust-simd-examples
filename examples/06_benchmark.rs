@@ -1,7 +1,7 @@
-//! Пример 6: Мини-бенчмарк сложения массивов из 10 000 000 элементов f32.
-//! Сравниваем: скалярный цикл, std::arch (SSE/NEON), wide::f32x4 и pulp::Arch.
+//! Example 6: Quick benchmark summing 10,000,003 f32 elements.
+//! Compares: scalar loop, std::arch (SSE/NEON), wide::f32x4, and pulp::Arch.
 //!
-//! Запуск:
+//! Run:
 //!   cargo run --release --example 06_benchmark
 
 use pulp::{Arch, Simd, WithSimd};
@@ -104,18 +104,18 @@ impl<'a> WithSimd for PulpAdd<'a> {
 }
 
 fn bench(name: &str, iters: usize, mut f: impl FnMut()) {
-    // Прогрев
+    // Warmup
     f();
     let start = Instant::now();
     for _ in 0..iters {
         f();
     }
     let elapsed = start.elapsed();
-    println!("{name:<24} | {iters} прогонов: {:?}", elapsed);
+    println!("{name:<24} | {iters} runs: {:?}", elapsed);
 }
 
 fn main() {
-    const N: usize = 10_000_003; // специально не кратно 4/8/16
+    const N: usize = 10_000_003; // intentionally not divisible by 4/8/16
     const ITERS: usize = 20;
 
     let a = vec![1.5_f32; N];

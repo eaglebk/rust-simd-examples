@@ -1,6 +1,6 @@
-//! Пример 3: Переносимый SIMD на stable Rust с помощью крейта `wide` (без `unsafe`).
+//! Example 3: Portable SIMD on stable Rust using the `wide` crate (no `unsafe`).
 //!
-//! Запуск:
+//! Run:
 //!   cargo run --release --example 03_wide_crate
 
 use wide::f32x4;
@@ -18,7 +18,7 @@ pub fn add_slices_wide(a: &[f32], b: &[f32], out: &mut [f32]) {
         cout.copy_from_slice(&sum.to_array());
     }
 
-    // Скалярный «хвост»
+    // Scalar tail
     for ((&va, &vb), vout) in a_chunks
         .remainder()
         .iter()
@@ -35,6 +35,6 @@ fn main() {
     let mut out = [0.0_f32; 6];
 
     add_slices_wide(&a, &b, &mut out);
-    println!("Результат wide::f32x4: {:?}", out);
+    println!("wide::f32x4 result: {:?}", out);
     assert_eq!(out, [11.0, 22.0, 33.0, 44.0, 55.0, 66.0]);
 }

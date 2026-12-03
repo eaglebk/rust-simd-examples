@@ -1,13 +1,13 @@
-//! Пример 1: Автоматическая векторизация обычного цикла компилятором LLVM.
+//! Example 1: Automatic loop vectorization by LLVM.
 //!
-//! Запуск в релизном режиме:
+//! Run in release mode:
 //!   cargo run --release --example 01_autovectorization
 
 #[inline(never)]
 pub fn add_slices(a: &[f32], b: &[f32], out: &mut [f32]) {
     let len = a.len().min(b.len()).min(out.len());
-    // Срезы одинаковой длины помогают LLVM убрать проверки границ (bounds checks)
-    // и заменить цикл на SIMD-инструкции.
+    // Equal-length slices help LLVM eliminate bounds checks
+    // and replace the scalar loop with SIMD instructions.
     let a = &a[..len];
     let b = &b[..len];
     let out = &mut out[..len];
@@ -23,6 +23,6 @@ fn main() {
     let mut out = [0.0_f32; 8];
 
     add_slices(&a, &b, &mut out);
-    println!("Результат автовекторизации: {:?}", out);
+    println!("Auto-vectorization result: {:?}", out);
     assert_eq!(out, [11.0, 22.0, 33.0, 44.0, 55.0, 66.0, 77.0, 88.0]);
 }
